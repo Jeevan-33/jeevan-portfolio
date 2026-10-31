@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeevan A E | AI/ML Engineer & Full-Stack Developer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#E63946',
+              'red-hover': '#D92B38',
+              cream: '#FAF8F5',
+              'cream-card': '#FFFFFF',
+              dark: '#11100F',
+              'dark-card': '#1C1A18',
+              slate: '#1E293B',
+              muted: '#64748B'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Fira Code"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="antialiased selection:bg-brand-red selection:text-white">
+
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-50 w-full backdrop-blur-xl bg-[var(--bg-main)]/80 border-b border-[var(--border-color)] transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-red via-red-500 to-rose-400 p-[2px] shadow-md group-hover:scale-105 transition-transform duration-300">
+          <div class="w-full h-full bg-[var(--bg-main)] rounded-[10px] flex items-center justify-center font-bold text-sm text-brand-red font-mono">
+            J
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-extrabold text-lg tracking-tight leading-none">JEEVAN A E<span class="text-brand-red">.</span></span>
+          <span class="text-[10px] font-mono text-[var(--text-secondary)] tracking-wider">AI/ML & FULL-STACK</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-[var(--text-secondary)]">
+        <a href="#about" class="hover:text-brand-red transition-colors">About</a>
+        <a href="#education" class="hover:text-brand-red transition-colors">Academics</a>
+        <a href="#projects" class="hover:text-brand-red transition-colors">Projects</a>
+        <a href="#flow" class="hover:text-brand-red transition-colors">AI Flow</a>
+        <a href="#network" class="hover:text-brand-red transition-colors">Network</a>
+        <a href="#skills" class="hover:text-brand-red transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-brand-red transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Action Group -->
+      <div class="flex items-center space-x-3">
+        <!-- Resume Download Button -->
+        <a href="Jeevan_AE_CV.pdf" target="_blank" download class="hidden sm:inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-semibold apple-pill hover:bg-brand-red hover:text-white transition-all shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>CV / Resume</span>
+        </a>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="p-2.5 rounded-xl glass-card hover:border-brand-red/50 text-[var(--text-primary)] transition-all" title="Toggle Light/Dark Theme">
+          <svg id="sun-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          <svg id="moon-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+
+        <!-- GitHub -->
+        <a href="https://github.com/Jeevan-33" target="_blank" rel="noopener" class="p-2.5 rounded-xl glass-card hover:border-brand-red/50 text-[var(--text-primary)] transition-all" title="GitHub Profile">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LANDING / HERO SECTION -->
+  <section class="relative min-h-[92vh] flex items-center justify-center pt-10 pb-16 overflow-hidden scroll-section">
+    <div id="hero-canvas"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 text-left animate-fade-in">
+
+          <!-- Availability Badge -->
+          <div class="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full apple-pill text-xs font-mono mb-6 pulse-badge">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Available for AI/ML & Engineering Roles</span>
+          </div>
+
+          <!-- Main Title -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
+            Building <span class="gradient-accent-text">Intelligent Systems</span> & Deployed Platforms
+          </h1>
+
+          <p class="text-base sm:text-lg text-[var(--text-secondary)] mb-8 leading-relaxed max-w-2xl">
+            Hi! I'm <strong class="text-[var(--text-primary)]">Jeevan A E</strong> — AIML Engineering Student at <span class="text-brand-red font-semibold">Dayananda Sagar College of Engineering, Bengaluru</span>. Specializing in AI job-matching, local RAG assistants, autonomous vehicle dynamics, and full-stack platforms.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 mb-10">
+            <a href="#projects" class="px-7 py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white font-bold text-sm shadow-lg shadow-brand-red/20 transition-all hover:scale-[1.02] flex items-center space-x-2">
+              <span>View Deployed Projects</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+
+            <a href="Jeevan_AE_CV.pdf" target="_blank" download class="px-6 py-3.5 rounded-xl glass-card hover:border-brand-red/50 font-bold text-sm text-[var(--text-primary)] transition-all hover:scale-[1.02] flex items-center space-x-2">
+              <svg class="w-4 h-4 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>Download CV (PDF)</span>
+            </a>
+
+            <a href="#flow" class="px-5 py-3.5 rounded-xl glass-card hover:border-brand-red/50 text-[var(--text-secondary)] font-semibold text-sm transition-all hover:text-brand-red">
+              <span>⚡ AI Node Flow</span>
+            </a>
+          </div>
+
+          <!-- Quick Metrics Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[var(--border-color)]">
+            <div>
+              <div class="text-2xl font-extrabold text-brand-red font-mono">9.30</div>
+              <div class="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">CGPA (DSCE VTU)</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-[var(--text-primary)] font-mono">11+</div>
+              <div class="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">Projects Shipped</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-brand-red font-mono">SIH 2026</div>
+              <div class="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">Autonomous Stack</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-[var(--text-primary)] font-mono">Active</div>
+              <div class="text-xs text-[var(--text-secondary)] mt-0.5 font-medium">Dept Platform Use</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Card with Jeevan's Photo -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-md p-6 rounded-3xl glass-card border border-[var(--border-color)] shadow-2xl text-center group overflow-hidden transition-transform duration-500 hover:scale-[1.01]">
+
+            <!-- Profile Photo Container -->
+            <div class="relative w-full h-72 mx-auto mb-5 rounded-2xl overflow-hidden p-1 bg-gradient-to-tr from-brand-red via-rose-500 to-amber-500 shadow-lg">
+              <div class="w-full h-full rounded-[14px] overflow-hidden bg-[var(--bg-card)]">
+                <img src="./assets/photo.png" alt="Jeevan A E" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[10px] font-mono text-white font-bold border border-white/20 shadow">
+                DSCE AIML '28
+              </div>
+            </div>
+
+            <h3 class="text-xl font-extrabold">Jeevan A E</h3>
+            <p class="text-xs font-mono text-brand-red font-semibold mb-2">AIML Engineer & Full-Stack Developer</p>
+            <p class="text-xs text-[var(--text-secondary)] leading-relaxed mb-4">
+              "Building robust software from ML vision pipelines and NMPC control to FastAPI/React cloud services."
+            </p>
+
+            <div class="flex items-center justify-center space-x-3 text-xs pt-4 border-t border-[var(--border-color)] text-[var(--text-secondary)] font-mono">
+              <span class="flex items-center space-x-1"><svg class="w-3.5 h-3.5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg> <span>Bengaluru, KA</span></span>
+              <span>•</span>
+              <span class="text-emerald-500 font-semibold">VTU Batch '28</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & FOCUS DOMAINS -->
+  <section id="about" class="py-20 relative scroll-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-xs font-mono font-bold tracking-widest text-brand-red uppercase mb-2">Technical Foundations</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold">Engineering & Innovation Pillars</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Domain 1 -->
+        <div class="p-8 rounded-3xl glass-card hover:border-brand-red/50 transition-all scroll-animate">
+          <div class="w-12 h-12 rounded-2xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">AI / ML & Computer Vision</h3>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-4">
+            Hands-on experience developing U-Net binary segmentation & BEV occupancy maps on nuScenes, TF-IDF + cosine similarity resume matching algorithms, and offline RAG assistants using local Ollama LLMs.
+          </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-brand-red">
+            <span>PyTorch</span> • <span>nuScenes</span> • <span>Ollama</span> • <span>scikit-learn</span>
+          </div>
+        </div>
+
+        <!-- Domain 2 -->
+        <div class="p-8 rounded-3xl glass-card hover:border-brand-red/50 transition-all scroll-animate">
+          <div class="w-12 h-12 rounded-2xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Deployed Full-Stack Platforms</h3>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-4">
+            Creator of production-grade platforms including <strong class="text-[var(--text-primary)]">JobMatcher.io</strong> (3-service Docker stack live on Render) and <strong class="text-[var(--text-primary)]">DSCE Department Project Tracker</strong> actively used by HOD, guides, and students.
+          </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-brand-red">
+            <span>React 19</span> • <span>FastAPI</span> • <span>PostgreSQL</span> • <span>Docker</span>
+          </div>
+        </div>
+
+        <!-- Domain 3 -->
+        <div class="p-8 rounded-3xl glass-card hover:border-brand-red/50 transition-all scroll-animate">
+          <div class="w-12 h-12 rounded-2xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Autonomous Stack & Dynamics</h3>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-4">
+            Smart India Hackathon 2026 contributor modeling vehicle kinematics via locked-parameter bicycle models and NMPC trajectory tracking in MATLAB/Simulink for autonomous navigation stacks.
+          </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-brand-red">
+            <span>MATLAB</span> • <span>Simulink</span> • <span>NMPC Control</span> • <span>Robotics</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMICS & EDUCATION SECTION -->
+  <section id="education" class="py-20 bg-[var(--bg-main)] border-t border-[var(--border-color)] scroll-section">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-xs font-mono font-bold tracking-widest text-brand-red uppercase mb-2">Academic Record</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold">Education & Qualifications</p>
+      </div>
+
+      <div class="space-y-6">
+
+        <!-- Degree 1 -->
+        <div class="p-8 rounded-3xl glass-card flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-brand-red/50 transition-all scroll-animate">
+          <div class="space-y-2">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md apple-pill text-xs font-mono font-bold">
+              <span>B.E. ARTIFICIAL INTELLIGENCE & MACHINE LEARNING</span>
+            </div>
+            <h3 class="text-2xl font-bold">Dayananda Sagar College of Engineering (DSCE)</h3>
+            <p class="text-sm text-[var(--text-secondary)]">Visvesvaraya Technological University (VTU), Bengaluru, Karnataka</p>
+            <p class="text-xs text-[var(--text-secondary)] pt-2">Focus: Machine Learning, Computer Vision, Full-Stack Architecture, Data Structures & Algorithms.</p>
+          </div>
+          <div class="text-left md:text-right shrink-0">
+            <div class="text-3xl font-extrabold text-brand-red font-mono">9.30 CGPA</div>
+            <div class="text-xs text-[var(--text-secondary)] font-mono mt-1">Average (Sems 1–4)</div>
+            <div class="text-xs text-emerald-600 font-semibold font-mono mt-2">Expected Graduation: 2028</div>
+          </div>
+        </div>
+
+        <!-- Degree 2 -->
+        <div class="p-8 rounded-3xl glass-card flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-brand-red/50 transition-all scroll-animate">
+          <div class="space-y-2">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-md apple-pill text-xs font-mono font-bold">
+              <span>PRE-UNIVERSITY EDUCATION (CLASS XII)</span>
+            </div>
+            <h3 class="text-2xl font-bold">Alva's PU College</h3>
+            <p class="text-sm text-[var(--text-secondary)]">Moodbidri, Mangalore, Karnataka</p>
+            <p class="text-xs text-[var(--text-secondary)] pt-2">Physics, Chemistry, Mathematics & Computer Science.</p>
+          </div>
+          <div class="text-left md:text-right shrink-0">
+            <div class="text-3xl font-extrabold text-[var(--text-primary)] font-mono">95.5%</div>
+            <div class="text-xs text-[var(--text-secondary)] font-mono mt-1">Class XII Board Score</div>
+            <div class="text-xs text-[var(--text-secondary)] font-mono mt-2">Completed 2024</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="py-20 relative scroll-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <h2 class="text-xs font-mono font-bold tracking-widest text-brand-red uppercase mb-2">Portfolio Showcase</h2>
+          <p class="text-3xl sm:text-4xl font-extrabold">Shipped & Open-Source Software</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="filter-tabs">
+          <button class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold apple-pill border-brand-red transition-all" data-category="all">All (11)</button>
+          <button class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all" data-category="ai">AI / ML & Vision</button>
+          <button class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all" data-category="web">Full-Stack Web</button>
+          <button class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all" data-category="systems">Autonomous & Systems</button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-container">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE ARCHITECTURE FLOW CANVAS -->
+  <section id="flow" class="py-20 relative bg-[var(--bg-main)] border-t border-[var(--border-color)] scroll-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-xs font-mono font-bold tracking-widest text-brand-red uppercase mb-2">System Architecture Visualizer</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold">Jeevan Google Flow Architecture</p>
+        <p class="text-sm text-[var(--text-secondary)] max-w-xl mx-auto mt-2">
+          Interactive node visualizer mapping interconnections between full-stack services, local RAGs, and autonomous stacks.
+        </p>
+      </div>
+
+      <!-- Canvas Frame -->
+      <div class="relative w-full h-[520px] rounded-3xl glass-card overflow-hidden border border-[var(--border-color)] p-4">
+        <canvas id="flow-canvas" class="w-full h-full cursor-crosshair"></canvas>
+
+        <!-- Node Info Box -->
+        <div id="flow-info" class="absolute bottom-6 left-6 max-w-sm p-5 rounded-2xl glass-card border border-brand-red/30 text-xs hidden shadow-xl">
+          <h4 id="flow-title" class="font-bold text-sm text-brand-red mb-1">Node Title</h4>
+          <p id="flow-desc" class="text-[var(--text-secondary)] leading-relaxed">Hover or click nodes to inspect specs.</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="absolute top-6 right-6 flex items-center space-x-2">
+          <button id="pulse-btn" class="px-3.5 py-2 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white font-mono text-xs font-bold transition-all shadow-md">
+            ⚡ Burst Signal
+          </button>
+          <button id="reset-flow-btn" class="px-3.5 py-2 rounded-xl glass-card text-[var(--text-primary)] font-mono text-xs font-bold transition-all">
+            🔄 Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PEER NETWORK & COLLABORATORS -->
+  <section id="network" class="py-20 relative scroll-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-xs font-mono font-bold tracking-widest text-brand-red uppercase mb-2">Colleagues & Network</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold">Engineering Collaborators</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-3xl glass-card hover:border-brand-red/50 transition-all">
+          <div class="text-brand-red font-mono font-bold text-xs mb-2">FULL STACK</div>
+          <h3 class="text-lg font-bold mb-1">Aaabad Aziz</h3>
+          <p class="text-xs text-[var(--text-secondary)]">Full Stack Engineer specializing in scalable web architectures and backend microservices.</p>
+        </div>
+        <div class="p-6 rounded-3xl glass-card hover:border-brand-red/50 transition-all">
+          <div class="text-brand-red font-mono font-bold text-xs mb-2">WEB & ML</div>
+          <h3 class="text-lg font-bold mb-1">Ayush Yadav</h3>
+          <p class="text-xs text-[var(--text-secondary)]">Software Engineer building web applications, data pipelines, and machine learning models.</p>
+        </div>
+        <div class="p-6 rounded-3xl glass-card hover:border-brand-red/50 transition-all">
+          <div class="text-brand-red font-mono font-bold text-xs mb-2">DEVOPS & APP</div>
+          <h3 class="text-lg font-bold mb-1">Ankit Raj</h3>
+          <p class="text-xs text-[var(--text-secondary)]">Full Stack Developer expert in mobile/web applications and robust DevOps deployment pipelines.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS & TECHNICAL MASTERY -->
+  <section id="skills" class="py-20 relative bg-[var(--bg-main)] border-t border-[var(--border-color)] scroll-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-xs font-mono font-bold tracking-widest text-brand-red uppercase mb-2">Capabilities</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold">Technical Stack & Proficiency</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Category 1 -->
+        <div class="p-6 rounded-3xl glass-card">
+          <h3 class="text-base font-bold text-brand-red mb-4 flex items-center space-x-2">
+            <span>🤖</span> <span>AI, ML & Vision</span>
+          </h3>
+          <div class="space-y-3.5">
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-semibold"><span>PyTorch / OpenCV</span><span class="font-mono text-brand-red">90%</span></div>
+              <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden"><div class="h-full bg-brand-red rounded-full" style="width: 90%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-semibold"><span>Ollama / Local RAG</span><span class="font-mono text-brand-red">88%</span></div>
+              <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden"><div class="h-full bg-brand-red rounded-full" style="width: 88%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-semibold"><span>scikit-learn / ML</span><span class="font-mono text-brand-red">92%</span></div>
+              <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden"><div class="h-full bg-brand-red rounded-full" style="width: 92%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="p-6 rounded-3xl glass-card">
+          <h3 class="text-base font-bold text-brand-red mb-4 flex items-center space-x-2">
+            <span>💻</span> <span>Full-Stack & Cloud</span>
+          </h3>
+          <div class="space-y-3.5">
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-semibold"><span>FastAPI / Python</span><span class="font-mono text-brand-red">94%</span></div>
+              <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden"><div class="h-full bg-brand-red rounded-full" style="width: 94%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-semibold"><span>React 19 / Tailwind</span><span class="font-mono text-brand-red">92%</span></div>
+              <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden"><div class="h-full bg-brand-red rounded-full" style="width: 92%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-semibold"><span>PostgreSQL / Supabase</span><span class="font-mono text-brand-red">88%</span></div>
+              <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden"><div class="h-full bg-brand-red rounded-full" style="width: 88%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 3 -->
+        <div class="p-6 rounded-3xl glass-card">
+          <h3 class="text-base font-bold text-brand-red mb-4 flex items-center space-x-2">
+            <span>⚙️</span> <span>Autonomous & Robotics</span>
+          </h3>
+          <div class="space-y-3.5">
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-semibold"><span>MATLAB & Simulink</span><span class="font-mono text-brand-red">86%</span></div>
+              <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden"><div class="h-full bg-brand-red rounded-full" style="width: 86%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-semibold"><span>NMPC Trajectory Control</span><span class="font-mono text-brand-red">84%</span></div>
+              <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden"><div class="h-full bg-brand-red rounded-full" style="width: 84%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-semibold"><span>nuScenes BEV Occupancy</span><span class="font-mono text-brand-red">88%</span></div>
+              <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden"><div class="h-full bg-brand-red rounded-full" style="width: 88%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 4 -->
+        <div class="p-6 rounded-3xl glass-card">
+          <h3 class="text-base font-bold text-brand-red mb-4 flex items-center space-x-2">
+            <span>🛠️</span> <span>Tools & Automation</span>
+          </h3>
+          <div class="space-y-3.5">
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-semibold"><span>Docker & Docker Compose</span><span class="font-mono text-brand-red">90%</span></div>
+              <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden"><div class="h-full bg-brand-red rounded-full" style="width: 90%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-semibold"><span>Git / GitHub Actions</span><span class="font-mono text-brand-red">95%</span></div>
+              <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden"><div class="h-full bg-brand-red rounded-full" style="width: 95%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1 font-semibold"><span>UiPath Studio RPA</span><span class="font-mono text-brand-red">87%</span></div>
+              <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden"><div class="h-full bg-brand-red rounded-full" style="width: 87%"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & SOCIAL LINKS -->
+  <section id="contact" class="py-20 relative bg-[var(--bg-main)] border-t border-[var(--border-color)] scroll-section">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="p-8 sm:p-12 rounded-3xl glass-card text-center relative overflow-hidden border border-brand-red/30">
+
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">Get In Touch</h2>
+        <p class="text-sm text-[var(--text-secondary)] max-w-lg mx-auto mb-8">
+          Whether you have an internship opportunity, project collaboration, or want to connect about AI/ML & full-stack development — feel free to reach out!
+        </p>
+
+        <!-- Direct Contact Details Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-xs font-mono">
+          <a href="mailto:jeevanshetty444@gmail.com" class="p-3 rounded-2xl glass-card hover:border-brand-red/50 text-[var(--text-primary)] transition-all">
+            <div class="text-brand-red mb-1 font-bold">📧 Email</div>
+            <div class="truncate">jeevanshetty444@gmail.com</div>
+          </a>
+          <a href="tel:+919035341734" class="p-3 rounded-2xl glass-card hover:border-brand-red/50 text-[var(--text-primary)] transition-all">
+            <div class="text-brand-red mb-1 font-bold">📱 Phone</div>
+            <div>+91 90353 41734</div>
+          </a>
+          <div class="p-3 rounded-2xl glass-card text-[var(--text-primary)]">
+            <div class="text-brand-red mb-1 font-bold">📍 Location</div>
+            <div>Bengaluru, KA, India</div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <form id="contact-form" class="space-y-4 max-w-md mx-auto text-left">
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-[var(--text-secondary)]">Name</label>
+            <input type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] focus:border-brand-red outline-none text-sm transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-[var(--text-secondary)]">Email</label>
+            <input type="email" required placeholder="your.email@example.com" class="w-full px-4 py-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] focus:border-brand-red outline-none text-sm transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-[var(--text-secondary)]">Message</label>
+            <textarea rows="4" required placeholder="Hi Jeevan, let's discuss..." class="w-full px-4 py-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-color)] focus:border-brand-red outline-none text-sm transition-all"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-red hover:bg-brand-red-hover text-white font-bold text-sm shadow-lg shadow-brand-red/20 transition-all hover:scale-[1.01]">
+            Send Message 🚀
+          </button>
+        </form>
+
+        <div id="toast" class="hidden mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs text-center font-mono">
+          ✓ Message transmitted! Jeevan will respond shortly.
+        </div>
+
+        <!-- Social Icons / Links Grid -->
+        <div class="mt-10 pt-8 border-t border-[var(--border-color)] flex flex-wrap justify-center gap-6 text-xs text-[var(--text-secondary)]">
+          <a href="https://linkedin.com/in/jeevan-ae-360176334" target="_blank" rel="noopener" class="hover:text-brand-red transition-colors flex items-center space-x-1">
+            <span>LinkedIn: jeevan-ae</span>
+          </a>
+          <a href="https://github.com/Jeevan-33" target="_blank" rel="noopener" class="hover:text-brand-red transition-colors flex items-center space-x-1">
+            <span>GitHub: Jeevan-33</span>
+          </a>
+          <a href="https://leetcode.com/u/jeevanAE/" target="_blank" rel="noopener" class="hover:text-brand-red transition-colors flex items-center space-x-1">
+            <span>LeetCode: jeevanAE</span>
+          </a>
+          <a href="https://www.youtube.com/@thetechodysseyyt" target="_blank" rel="noopener" class="hover:text-brand-red transition-colors flex items-center space-x-1">
+            <span>YouTube: @thetechodysseyyt</span>
+          </a>
+          <a href="https://www.instagram.com/jeevan_shetty_33" target="_blank" rel="noopener" class="hover:text-brand-red transition-colors flex items-center space-x-1">
+            <span>Instagram: @jeevan_shetty_33</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-8 border-t border-[var(--border-color)] text-center text-xs text-[var(--text-secondary)] font-mono">
+    <p>© 2026 Jeevan A E. Built with Precision, Apple Aesthetic & AI Innovation.</p>
+  </footer>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+    <div class="relative w-full max-w-2xl rounded-3xl glass-card p-6 sm:p-8 max-h-[90vh] overflow-y-auto border border-brand-red/30 shadow-2xl">
+      <button id="close-modal" class="absolute top-4 right-4 w-8 h-8 rounded-full glass-card flex items-center justify-center text-[var(--text-secondary)] hover:text-brand-red transition-colors font-bold">
+        ✕
+      </button>
+      <div id="modal-content">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Modular App -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
