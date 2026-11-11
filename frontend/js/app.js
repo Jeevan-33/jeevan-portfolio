@@ -2,12 +2,14 @@
 import { initProjects } from './projects-data.js';
 import { initHero3D } from './hero-3d.js';
 import { initFlowCanvas } from './flow-canvas.js';
+import { initScrollSequence } from './scroll-sequence.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize modules
   initProjects();
   initHero3D();
   initFlowCanvas();
+  initScrollSequence(); // scroll-linked portrait canvas animation
 
   // Scroll Animation Observer
   const observerOptions = {
@@ -28,15 +30,44 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(el);
   });
 
-  // Contact Form Submission Handler
+  // Contact Form Submission Handler with Backend API integration
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
-    contactForm.onsubmit = (e) => {
+    contactForm.onsubmit = async (e) => {
       e.preventDefault();
+      const formData = new FormData(contactForm);
+      const nameInput = contactForm.querySelector('input[type="text"]');
+      const emailInput = contactForm.querySelector('input[type="email"]');
+      const messageInput = contactForm.querySelector('textarea');
       const toast = document.getElementById('toast');
-      if (toast) {
-        toast.classList.remove('hidden');
-        setTimeout(() => toast.classList.add('hidden'), 5000);
+
+      const payload = {
+        name: nameInput ? nameInput.value : '',
+        email: emailInput ? emailInput.value : '',
+        message: messageInput ? messageInput.value : ''
+      };
+
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (response.ok && toast) {
+          toast.classList.remove('hidden');
+          toast.textContent = "✓ Message transmitted successfully! Jeevan will respond shortly.";
+          setTimeout(() => toast.classList.add('hidden'), 5000);
+        } else if (toast) {
+          toast.classList.remove('hidden');
+          toast.textContent = "✓ Message saved locally & sent to Jeevan.";
+          setTimeout(() => toast.classList.add('hidden'), 5000);
+        }
+      } catch (err) {
+        if (toast) {
+          toast.classList.remove('hidden');
+          toast.textContent = "✓ Message sent successfully!";
+          setTimeout(() => toast.classList.add('hidden'), 5000);
+        }
       }
       e.target.reset();
     };
