@@ -134,3 +134,27 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Fullscreen Landing Sequence Stage */
+#landing-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#landing-canvas-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  will-change: opacity, transform, filter;
+}
+
+#portrait-sequence-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}

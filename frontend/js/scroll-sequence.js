@@ -1,31 +1,18 @@
 /**
- * scroll-sequence.js  — v2 (fixed)
+ * scroll-sequence.js
  *
- * Fixes applied vs v1:
- *  1. DOM targeting: targets the existing #portrait-sequence-canvas directly
- *     by ID instead of hunting for the old <img> that no longer exists.
- *  2. Canvas sizing: sets canvas.width / canvas.height to the first frame's
- *     natural pixel dimensions so the backing store is never 0×0.
- *  3. Draw-on-load: frame 0 is drawn inside its own onload callback so the
- *     canvas is never blank waiting for a draw that never came.
- *  4. Path: images are served from ./assets/scroll-sequence/ relative to the
- *     HTML document root (frontend/), which works correctly for both the
- *     module loader and the browser's fetch of image URLs.
+ * Full-screen scroll-linked 300-frame animation with real-life quote,
+ * office theme badges (coffee cup, worktable, dual monitors, printer),
+ * high-clarity canvas video rendering (full-frame uncropped contain mode + ambient glow),
+ * and smooth GSAP ScrollTrigger transition to the main portfolio page.
  */
 
 export function initScrollSequence() {
-
-  // ─── Config ───────────────────────────────────────────────────────────────
   const TOTAL_FRAMES  = 300;
   const FRAME_DIR     = './assets/scroll-sequence/';
   const FRAME_PREFIX  = 'ezgif-frame-';
-  // Scroll distance the pin holds (in px). innerHeight * multiplier gives
-  // the total scrub travel. 2.5 = 2.5 viewport heights of scrolling → full
-  // animation. Adjust up for a slower feel.
-  const SCROLL_TRAVEL = 2.5;
+  const SCROLL_TRAVEL = 3.0; // 3 viewport heights of scrolling travel
 
-  // ─── 1. Find the canvas directly by its ID ────────────────────────────────
-  // The canvas already exists in the HTML markup; no DOM manipulation needed.
   const canvas = document.getElementById('portrait-sequence-canvas');
   if (!canvas) {
     console.warn('[scroll-sequence] #portrait-sequence-canvas not found – aborting.');
@@ -33,17 +20,35 @@ export function initScrollSequence() {
   }
 
   const ctx = canvas.getContext('2d');
-
-  // The gradient wrapper that holds the canvas (used as the ScrollTrigger pin target)
-  const portraitContainer = document.getElementById('portrait-container');
-  if (!portraitContainer) {
-    console.warn('[scroll-sequence] #portrait-container not found – aborting.');
+  const landingStage = document.getElementById('landing-stage');
+  const landingCanvasContainer = document.getElementById('landing-canvas-container');
+  if (!landingStage || !landingCanvasContainer) {
+    console.warn('[scroll-sequence] #landing-stage not found – aborting.');
     return;
   }
 
+  // Video fit mode: 'contain' = full video uncropped (shows head & body completely), 'cover' = zoomed fill
+  let fitMode = 'contain';
+
+  // Toggle button setup
+  const fitToggleBtn = document.getElementById('video-fit-toggle');
+  const fitToggleLabel = document.getElementById('video-fit-label');
+  let currentImages = null;
+  let currentFrameIdx = 0;
+
+  if (fitToggleBtn) {
+    fitToggleBtn.addEventListener('click', () => {
+      fitMode = fitMode === 'contain' ? 'cover' : 'contain';
+      if (fitToggleLabel) {
+        fitToggleLabel.textContent = fitMode === 'contain' ? 'Full Video Mode' : 'Fill Screen Mode';
+      }
+      if (currentImages && currentImages[currentFrameIdx]) {
+        drawFrame(currentImages[currentFrameIdx]);
+      }
+    });
+  }
+
   // ─── Loading overlay (spinner) ────────────────────────────────────────────
-  // Injected as an absolute-positioned sibling of the canvas so the user sees
-  // feedback while the 300 frames download.
   const loadingOverlay = document.createElement('div');
   loadingOverlay.id = 'seq-loading-overlay';
   Object.assign(loadingOverlay.style, {
@@ -53,26 +58,24 @@ export function initScrollSequence() {
     flexDirection:  'column',
     alignItems:     'center',
     justifyContent: 'center',
-    background:     'rgba(0,0,0,0.60)',
-    backdropFilter: 'blur(4px)',
-    borderRadius:   'inherit',
-    zIndex:         '20',
+    background:     'rgba(0,0,0,0.85)',
+    backdropFilter: 'blur(10px)',
+    zIndex:         '50',
     color:          '#fff',
-    gap:            '10px',
+    gap:            '12px',
     transition:     'opacity 0.5s ease',
   });
   loadingOverlay.innerHTML = `
-    <svg width="32" height="32" viewBox="0 0 50 50" fill="none"
+    <svg width="40" height="40" viewBox="0 0 50 50" fill="none"
          style="animation:_seq-spin 1s linear infinite">
       <circle cx="25" cy="25" r="20" stroke="rgba(230,57,70,0.3)" stroke-width="4"/>
       <path d="M25 5 A20 20 0 0 1 45 25" stroke="#E63946" stroke-width="4" stroke-linecap="round"/>
     </svg>
     <span id="seq-load-text"
-          style="font-family:monospace;font-size:11px;letter-spacing:.08em">
-      Loading… 0 / ${TOTAL_FRAMES}
+          style="font-family:monospace;font-size:12px;letter-spacing:.08em;color:#f8fafc">
+      Initializing HD Workspace Sequence… 0 / ${TOTAL_FRAMES}
     </span>`;
 
-  // Spinner keyframe (injected once)
   if (!document.getElementById('_seq-styles')) {
     const s = document.createElement('style');
     s.id = '_seq-styles';
@@ -80,55 +83,69 @@ export function initScrollSequence() {
     document.head.appendChild(s);
   }
 
-  // Attach the overlay inside the portrait container (which is position:relative)
-  portraitContainer.appendChild(loadingOverlay);
+  landingStage.appendChild(loadingOverlay);
 
-  // ─── Helpers ──────────────────────────────────────────────────────────────
-  /** Zero-pad an integer to 3 digits. */
   function pad(n) { return String(n).padStart(3, '0'); }
 
-  /**
-   * 2. Set canvas backing-store dimensions to match the source image so it is
-   *    never 0×0.  Called once from the first frame's onload, then again on
-   *    every window resize.
-   */
   function sizeCanvas() {
-    // Use the CSS-rendered size (matches the wrapper) for display fidelity.
-    const rect = canvas.getBoundingClientRect();
-    const dpr  = window.devicePixelRatio || 1;
-    // Only resize if the backing store has actually changed to avoid clearing
-    // mid-animation for nothing.
+    const rect = landingCanvasContainer.getBoundingClientRect();
+    const dpr  = Math.min(window.devicePixelRatio || 1, 2);
     const newW = Math.round(rect.width  * dpr);
     const newH = Math.round(rect.height * dpr);
     if (canvas.width !== newW || canvas.height !== newH) {
       canvas.width  = newW;
       canvas.height = newH;
+      canvas.style.width  = rect.width + 'px';
+      canvas.style.height = rect.height + 'px';
     }
   }
 
-  /**
-   * Cover-fit draw: scales img to fill the canvas (like object-fit:cover),
-   * centred. Guards against images that haven't decoded yet.
-   */
   function drawFrame(img) {
     if (!img || !img.complete || img.naturalWidth === 0) return;
     const cw = canvas.width;
     const ch = canvas.height;
     const iw = img.naturalWidth;
     const ih = img.naturalHeight;
-    const scale = Math.max(cw / iw, ch / ih);
-    const sw = iw * scale;
-    const sh = ih * scale;
+
     ctx.clearRect(0, 0, cw, ch);
-    ctx.drawImage(img, (cw - sw) / 2, (ch - sh) / 2, sw, sh);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    if (fitMode === 'contain') {
+      // 1. Render ambient blurred background to fill screen pillars seamlessly
+      const coverScale = Math.max(cw / iw, ch / ih);
+      const bgW = iw * coverScale;
+      const bgH = ih * coverScale;
+      const bgX = (cw - bgW) / 2;
+      const bgY = (ch - bgH) / 2;
+
+      ctx.save();
+      ctx.filter = 'blur(20px) brightness(0.35) contrast(1.05)';
+      ctx.drawImage(img, bgX, bgY, bgW, bgH);
+      ctx.restore();
+
+      // 2. Render main video frame crystal-clear, uncropped (full aspect ratio fit)
+      const fitScale = Math.min(cw / iw, ch / ih);
+      const sw = iw * fitScale;
+      const sh = ih * fitScale;
+      const sx = (cw - sw) / 2;
+      const sy = (ch - sh) / 2;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+      ctx.shadowBlur = 25;
+      ctx.shadowOffsetY = 4;
+      ctx.drawImage(img, sx, sy, sw, sh);
+      ctx.restore();
+    } else {
+      // Cover mode: fill screen completely
+      const scale = Math.max(cw / iw, ch / ih);
+      const sw = iw * scale;
+      const sh = ih * scale;
+      ctx.drawImage(img, (cw - sw) / 2, (ch - sh) / 2, sw, sh);
+    }
   }
 
-  // ─── Preloader ────────────────────────────────────────────────────────────
-  /**
-   * 3 & 4. Loads all 300 frames. The very first frame (index 0) is drawn
-   *        inside its onload callback so the canvas shows content the moment
-   *        it is ready — not after all 300 have finished.
-   */
   function preloadFrames(onAllLoaded) {
     const images   = new Array(TOTAL_FRAMES);
     const loadText = document.getElementById('seq-load-text');
@@ -141,17 +158,15 @@ export function initScrollSequence() {
 
     for (let i = 0; i < TOTAL_FRAMES; i++) {
       const img = new Image();
-      // 4. Correct path: relative to the HTML document, served from frontend/
       img.src = `${FRAME_DIR}${FRAME_PREFIX}${pad(i + 1)}.jpg`;
 
       img.onload = () => {
         loaded++;
-        if (loadText) loadText.textContent = `Loading… ${loaded} / ${TOTAL_FRAMES}`;
+        if (loadText) loadText.textContent = `Loading HD Workspace Sequence… ${loaded} / ${TOTAL_FRAMES}`;
 
-        // 3. Draw frame 0 immediately when IT loads — no waiting for the rest.
         if (i === 0) {
-          sizeCanvas();   // set backing-store dimensions from real CSS layout
-          drawFrame(img); // paint the portrait so canvas is never blank
+          sizeCanvas();
+          drawFrame(img);
         }
 
         checkDone();
@@ -162,24 +177,22 @@ export function initScrollSequence() {
     }
   }
 
-  // ─── GSAP ScrollTrigger setup ─────────────────────────────────────────────
   function setupGSAP(images) {
-    // Dismiss spinner
+    currentImages = images;
     loadingOverlay.style.opacity = '0';
     setTimeout(() => loadingOverlay.remove(), 500);
 
-    // Re-size canvas in case layout shifted while loading
     sizeCanvas();
     drawFrame(images[0]);
 
-    const state = { frame: 0 }; // animated by GSAP, 0 … TOTAL_FRAMES-1
+    const state = { frame: 0 };
 
     function onUpdate() {
       const idx = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(state.frame)));
+      currentFrameIdx = idx;
       drawFrame(images[idx]);
     }
 
-    // Responsive resize
     let resizeTimer;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
@@ -192,34 +205,68 @@ export function initScrollSequence() {
 
     const { gsap, ScrollTrigger } = window;
     if (!gsap || !ScrollTrigger) {
-      console.error('[scroll-sequence] GSAP / ScrollTrigger not on window.');
+      console.error('[scroll-sequence] GSAP / ScrollTrigger not available.');
       return;
     }
     gsap.registerPlugin(ScrollTrigger);
 
-    // Pin the whole hero card column (lg:col-span-5) so the portrait stays
-    // centred while the user scrolls through the animation.
-    const pinTarget =
-      portraitContainer.closest('.lg\\:col-span-5') || portraitContainer;
+    const landingCenter    = document.getElementById('landing-center-content');
+    const landingTopBar    = document.getElementById('landing-top-bar');
+    const landingBottomBar = document.getElementById('landing-bottom-bar');
+    const portfolioHero    = document.getElementById('portfolio-hero');
 
-    gsap.to(state, {
-      frame: TOTAL_FRAMES - 1,
-      ease: 'none',           // linear 1-to-1 mapping with scroll position
-      onUpdate,
+    const tl = gsap.timeline({
       scrollTrigger: {
-        trigger:      pinTarget,
-        start:        'top top+=64',   // 64 px offset = sticky nav height
+        trigger:      landingStage,
+        start:        'top top',
         end:          `+=${Math.round(window.innerHeight * SCROLL_TRAVEL)}`,
-        scrub:        1,               // 1 s smoothing lag (feels cinematic)
+        scrub:        0.8,
         pin:          true,
         pinSpacing:   true,
         anticipatePin: 1,
-        // markers: true, // ← uncomment temporarily to debug trigger positions
-      },
+      }
     });
+
+    // 1. Scrub frames 0 -> 299 across the timeline
+    tl.to(state, {
+      frame: TOTAL_FRAMES - 1,
+      ease: 'none',
+      onUpdate,
+      duration: 1
+    }, 0);
+
+    // 2. Smoothly fade out landing overlay elements near end of sequence (progress 0.65 to 0.95)
+    if (landingCenter || landingTopBar || landingBottomBar) {
+      const targets = [landingCenter, landingTopBar, landingBottomBar].filter(Boolean);
+      tl.to(targets, {
+        opacity: 0,
+        y: -40,
+        ease: 'power2.inOut',
+        duration: 0.3
+      }, 0.65);
+    }
+
+    // 3. Fade & scale full-screen canvas container to smoothly transition out
+    if (landingCanvasContainer) {
+      tl.to(landingCanvasContainer, {
+        opacity: 0.2,
+        scale: 0.95,
+        filter: 'blur(6px)',
+        ease: 'power2.inOut',
+        duration: 0.35
+      }, 0.7);
+    }
+
+    // 4. Smoothly fade in main portfolio hero section below
+    if (portfolioHero) {
+      tl.fromTo(portfolioHero,
+        { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, ease: 'power2.out', duration: 0.35 },
+        0.75
+      );
+    }
   }
 
-  // ─── Wait for GSAP to arrive from CDN, then kick off preload ──────────────
   function whenGSAPReady(cb) {
     if (window.gsap && window.ScrollTrigger) { cb(); return; }
     let tries = 0;
@@ -232,6 +279,5 @@ export function initScrollSequence() {
     }, 100);
   }
 
-  // ─── Boot ─────────────────────────────────────────────────────────────────
   whenGSAPReady(() => preloadFrames(setupGSAP));
 }
