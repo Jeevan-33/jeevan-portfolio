@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jeevan AE — AI/ML Engineer & Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Jeevan AE — AI/ML engineering student, full-stack developer and UI/UX designer building deployed AI products, computer-vision pipelines." />
+  <meta name="theme-color" content="#f3ebdc" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%23e5483f'/><text x='32' y='43' font-size='30' text-anchor='middle' fill='%23f3ebdc' font-family='serif' font-style='italic'>J</text></svg>" />
+</head>
+<body>
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+
+  <!-- Preloader -->
+  <div class="loader" id="loader">
+    <div class="loader__inner">
+      <span class="loader__label mono">Booting portfolio</span>
+      <div class="loader__count"><span id="loaderNum">0</span><em>%</em></div>
+      <div class="loader__bar"><i id="loaderBar"></i></div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo magnetic" data-cursor="Top"><span>J</span>eevan<em>.ae</em></a>
+    <nav class="nav__links">
+      <a href="#about" data-link>About</a>
+      <a href="#canvas" data-link>Canvas</a>
+      <a href="#work" data-link>Work</a>
+      <a href="#journey" data-link>Journey</a>
+      <a href="#connect" data-link>Contact</a>
+    </nav>
+    <a href="#connect" class="btn btn--sm magnetic" data-cursor="Hi!"><span>Let's talk</span></a>
+  </header>
+
+  <main id="top">
+    <!-- ============ STAGE: landing → home hero (pinned, scroll-scrubbed) ============ -->
+    <section class="stage" id="stage">
+      <div class="stage__inner" id="stageInner">
+        <canvas id="nodes" aria-hidden="true"></canvas>
+        <div class="grain" aria-hidden="true"></div>
+
+        <!-- landing -->
+        <div class="landing" id="landing">
+          <div class="landing__meta landing__meta--tl mono"><span class="dot"></span> Available for internships · 2026</div>
+          <div class="landing__meta landing__meta--tr mono">Bengaluru, IN<br />12.97° N · 77.59° E</div>
+          <h1 class="landing__title" aria-label="Jeevan A E">
+            <span class="landing__word landing__word--a" data-split>JEEVAN</span>
+            <span class="landing__word landing__word--b"><i data-split>A</i> <i data-split>E</i></span>
+          </h1>
+          <div class="landing__roles mono"><span>AI / ML Engineer</span><b>✦</b><span>Full-Stack Developer</span><b>✦</b><span>UI / UX</span></div>
+          <div class="landing__scroll"><svg viewBox="0 0 120 120" class="spin"><defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text class="mono"><textPath href="#circ">SCROLL TO ENTER · SCROLL TO ENTER · </textPath></text></svg><span class="arrow">↓</span></div>
+        </div>
+
+        <!-- full-bleed overlay words (photo phase) -->
+        <div class="takeover" id="takeover" aria-hidden="true">
+          <div class="takeover__tint"></div>
+          <p class="takeover__line"><span>I build things</span><span><em>that think</em> &amp; ship.</span></p>
+        </div>
+
+        <!-- home hero -->
+        <div class="hero" id="hero">
+          <div class="hero__text">
+            <p class="kicker mono"><i></i> Hello, I'm</p>
+            <h2 class="hero__name"><span class="ln"><span>Jeevan</span></span><span class="ln"><span><em>A E</em><sup>®</sup></span></span></h2>
+            <p class="hero__lead">An <b>AI &amp; ML engineer</b> and <b>full-stack developer</b> turning messy real-world problems into deployed, human-friendly products — from resume-matching platforms to predictive maintenance.</p>
+            <div class="hero__cta">
+              <a href="#work" class="btn magnetic" data-cursor="Go"><span>See my work</span><i>→</i></a>
+              <a href="https://github.com/Jeevan-33" target="_blank" rel="noopener" class="btn btn--ghost magnetic" data-cursor="GitHub"><span>GitHub</span><i>↗</i></a>
+            </div>
+            <ul class="hero__stats">
+              <li><b data-count="9.29" data-dec="2">0</b><span>CGPA · sem 1–4</span></li>
+              <li><b data-count="18" data-suffix="+">0</b><span>Projects on GitHub</span></li>
+              <li><b data-count="5">0</b><span>Hackathons</span></li>
+            </ul>
+          </div>
+          <div class="hero__frame">
+            <div class="frame__slot" id="frameSlot"></div>
+            <div class="frame__outline"></div>
+            <div class="frame__badge"><svg viewBox="0 0 160 160" class="spin"><defs><path id="circ2" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text class="mono"><textPath href="#circ2">AGENTIC AI · COMPUTER VISION · FULL-STACK · </textPath></text></svg><span>✦</span></div>
+            <span class="chip chip--1 mono">PyTorch</span>
+            <span class="chip chip--2 mono">React</span>
+            <span class="chip chip--3 mono">FastAPI</span>
+            <span class="chip chip--4 mono">LangGraph</span>
+            <span class="frame__cap mono">Jeevan A E — DSCE '28</span>
+          </div>
+        </div>
+
+        <canvas id="shatter" aria-hidden="true"></canvas>
+
+        <!-- the photo that flies between states -->
+        <figure class="flyer" id="flyer"><img src="/jeevan.jpg" alt="Portrait of Jeevan AE in a black suit" /><div class="flyer__tint"></div></figure>
+      </div>
+    </section>
+
+    <!-- marquee -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee__track"><span>Agentic AI ✦ Generative AI ✦ Deep Learning ✦ Computer Vision ✦ Full-Stack ✦ UI/UX ✦ Autonomous Systems ✦ </span><span>Agentic AI ✦ Generative AI ✦ Deep Learning ✦ Computer Vision ✦ Full-Stack ✦ UI/UX ✦ Autonomous Systems ✦ </span></div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="wrap">
+        <p class="eyebrow mono" data-reveal>( 01 ) — About</p>
+        <h2 class="big" data-lines>I'm a third-year AIML student who <em>builds like an engineer</em> and <em>designs like a product person.</em></h2>
+        <div class="about__grid">
+          <div class="about__copy" data-reveal>
+            <p>I study B.E. Artificial Intelligence &amp; Machine Learning at <b>Dayananda Sagar College of Engineering, Bengaluru</b> (VTU, batch of 2028), holding a <b>9.29 CGPA</b> across the first four semesters. Before that, I finished PU at Alva's PU College, Moodbidri with <b>95.5%</b>.</p>
+            <p>My core is <b>agentic AI, generative AI, deep learning and advanced machine learning</b> — but I like to ship the whole thing: APIs, dashboards, Docker stacks, and the UI/UX that makes it feel good. Some of my work is live, one is used by my own department every semester.</p>
+            <p>Off the keyboard I'm grinding <b>DSA on LeetCode</b> and entering hackathons.</p>
+            <div class="about__links">
+              <a class="pill magnetic" href="https://leetcode.com/u/jeevanAE/" target="_blank" rel="noopener" data-cursor="LeetCode">LeetCode ↗</a>
+              <a class="pill magnetic" href="https://www.instagram.com/jeevan_shetty_33" target="_blank" rel="noopener" data-cursor="Insta">@jeevan_shetty_33 ↗</a>
+            </div>
+          </div>
+          <div class="about__cards">
+            <article class="tilt card" data-reveal><span class="mono">Currently</span><h3>Learning &amp; building</h3><p>Agentic workflows with LangGraph, local RAG, and computer-vision perception.</p></article>
+            <article class="tilt card card--red" data-reveal><span class="mono">Focus</span><h3>AI that ships</h3><p>Deployed, tested, benchmarked — not just notebooks.</p></article>
+            <article class="tilt card" data-reveal><span class="mono">Interests</span><h3>Robotics · Vision · Hackathons</h3><p>Autonomous systems, computer vision, and competitive building.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FLOW CANVAS ============ -->
+    <section class="section flow" id="canvas">
+      <div class="wrap">
+        <p class="eyebrow mono" data-reveal>( 02 ) — Interactive canvas</p>
+        <h2 class="big" data-lines>My stack, as a <em>node graph.</em></h2>
+        <p class="flow__hint mono" data-reveal>Drag the nodes · hover to light up connections</p>
+      </div>
+      <div class="flow__board" id="board">
+        <svg class="flow__edges" id="edges" aria-hidden="true"></svg>
+        <div id="nodesLayer"></div>
+        <div class="flow__minimap mono"><span>● live</span> pipeline.flow</div>
+      </div>
+      <ul class="flow__fallback" id="flowFallback"></ul>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="work" id="work">
+      <div class="work__head wrap">
+        <p class="eyebrow mono" data-reveal>( 03 ) — Featured projects</p>
+        <h2 class="big" data-lines>Things I've <em>shipped.</em></h2>
+      </div>
+      <div class="work__pin" id="workPin">
+        <div class="work__track" id="workTrack"></div>
+      </div>
+      <div class="wrap more">
+        <p class="eyebrow mono" data-reveal>More builds</p>
+        <ul class="more__list" id="moreList"></ul>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section skills" id="skills">
+      <div class="wrap">
+        <p class="eyebrow mono" data-reveal>( 04 ) — Toolkit</p>
+        <h2 class="big" data-lines>What I <em>work with.</em></h2>
+        <div class="skills__grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section class="section journey" id="journey">
+      <div class="wrap">
+        <p class="eyebrow mono" data-reveal>( 05 ) — Journey</p>
+        <h2 class="big" data-lines>Education, hackathons &amp; <em>milestones.</em></h2>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- ============ BLOG TEASER ============ -->
+    <section class="section blog">
+      <div class="wrap">
+        <div class="blog__card tilt" data-reveal>
+          <span class="mono">( 06 ) — Writing</span>
+          <h3>The blog is <em>coming soon.</em></h3>
+          <p>Build logs, notes from hackathons and deep-dives into the projects above — landing here next.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONNECT ============ -->
+    <footer class="connect" id="connect">
+      <div class="wrap">
+        <p class="eyebrow mono eyebrow--light" data-reveal>( 07 ) — Connect</p>
+        <h2 class="mega" data-lines>Let's build <em>something</em> together.</h2>
+        <a class="connect__mail magnetic" href="mailto:jeevanshetty444@gmail.com" data-cursor="Mail">jeevanshetty444@gmail.com <i>↗</i></a>
+        <div class="connect__grid">
+          <a class="magnetic" href="tel:+919035341734" data-cursor="Call"><span class="mono">Phone</span>+91 90353 41734</a>
+          <a class="magnetic" href="https://www.linkedin.com/in/jeevan-ae-360176334/" target="_blank" rel="noopener" data-cursor="LinkedIn"><span class="mono">LinkedIn</span>jeevan-ae-360176334 ↗</a>
+          <a class="magnetic" href="https://github.com/Jeevan-33" target="_blank" rel="noopener" data-cursor="GitHub"><span class="mono">GitHub</span>Jeevan-33 ↗</a>
+          <a class="magnetic" href="https://www.instagram.com/jeevan_shetty_33" target="_blank" rel="noopener" data-cursor="Insta"><span class="mono">Instagram</span>@jeevan_shetty_33 ↗</a>
+          <a class="magnetic" href="https://www.youtube.com/@thetechodysseyyt" target="_blank" rel="noopener" data-cursor="Watch"><span class="mono">YouTube</span>The Tech Odyssey ↗</a>
+          <a class="magnetic" href="https://leetcode.com/u/jeevanAE/" target="_blank" rel="noopener" data-cursor="LeetCode"><span class="mono">LeetCode</span>jeevanAE ↗</a>
+        </div>
+        <div class="connect__foot mono"><span>© 2026 Jeevan A E</span><span>Designed &amp; built with care in Bengaluru</span><a href="#top" data-cursor="Top">Back to top ↑</a></div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
