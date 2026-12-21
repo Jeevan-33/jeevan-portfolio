@@ -56,7 +56,7 @@ $('#workTrack').innerHTML = projects
 $('#moreList').innerHTML = more
   .map(
     ([t, d, u], i) => `<li><a href="${u}" target="_blank" rel="noopener" data-cursor="Open">
-      <span class="n">0${i + 1}</span><span class="t">${t}</span><span class="d">${d}</span><span class="a">↗</span></a></li>`
+      <span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${t}</span><span class="d">${d}</span><span class="a">↗</span></a></li>`
   )
   .join('');
 

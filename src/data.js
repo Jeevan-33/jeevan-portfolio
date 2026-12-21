@@ -27,12 +27,42 @@ const vis = {
     <text x="24" y="28" fill="#f3ebdc" font-size="11" font-family="JetBrains Mono">camera → U-Net → BEV 64×64</text>
     <text x="24" y="276" fill="#ff6b5e" font-size="11" font-family="JetBrains Mono">IoU 0.578 seg · 0.588 BEV</text>
   </svg>`,
+  nexus: `<svg viewBox="0 0 400 300" fill="none">
+    <text x="24" y="28" fill="#f3ebdc" font-size="11" font-family="JetBrains Mono">CSV / Excel → checks → analytics</text>
+    ${[0,1,2].map(i=>`<rect x="${24+i*120}" y="52" width="108" height="56" rx="12" fill="#f3ebdc" fill-opacity=".07" stroke="#f3ebdc" stroke-opacity=".25"/>
+      <text x="${38+i*120}" y="75" fill="#f3ebdc" fill-opacity=".7" font-size="10" font-family="JetBrains Mono">${['UPLOAD','VALIDATE','REPORT'][i]}</text>
+      <rect x="${38+i*120}" y="86" width="${[70,54,62][i]}" height="8" rx="4" fill="#ff6b5e"/>`).join('')}
+    <rect x="24" y="126" width="348" height="140" rx="16" stroke="#f3ebdc" stroke-opacity=".25"/>
+    ${[44,62,52,78,70,96,88,112].map((h,i)=>`<rect x="${46+i*40}" y="${250-h}" width="26" height="${h}" rx="6" fill="${i>5?'#ff6b5e':'#f3ebdc'}" fill-opacity="${i>5?1:.18}"/>`).join('')}
+  </svg>`,
+  deal: `<svg viewBox="0 0 400 300" fill="none">
+    <text x="24" y="28" fill="#f3ebdc" font-size="11" font-family="JetBrains Mono">plan → research → compare → verify</text>
+    ${[['Product A',86],['Product B',74],['Product C',61]].map((r,i)=>`
+      <rect x="40" y="${60+i*68}" width="320" height="52" rx="14" fill="#f3ebdc" fill-opacity="${i?.07:.16}" stroke="#f3ebdc" stroke-opacity="${i?.15:.6}"/>
+      <text x="58" y="${91+i*68}" fill="#f3ebdc" font-size="13" font-family="Inter Tight">${r[0]}</text>
+      <rect x="166" y="${82+i*68}" width="130" height="8" rx="4" fill="#f3ebdc" fill-opacity=".2"/>
+      <rect x="166" y="${82+i*68}" width="${r[1]*1.3}" height="8" rx="4" fill="#f3ebdc"/>
+      <text x="312" y="${91+i*68}" fill="#f3ebdc" font-size="13" font-family="JetBrains Mono">${r[1]}</text>`).join('')}
+    <text x="24" y="284" fill="#f3ebdc" font-size="11" font-family="JetBrains Mono">deal score 0–100 · sample data</text>
+  </svg>`,
 };
 
 /* ---------- featured projects ---------- */
 export const projects = [
   {
-    no: '01', title: 'JobMatcher', em: '.io', badge: 'Live on Render', red: false, vis: vis.match,
+    no: '01', title: 'NEXUS', em: 'AI', badge: 'In development', red: true, vis: vis.nexus,
+    desc: 'AI business intelligence and operations platform for small and medium businesses. Currently under development.',
+    pts: [
+      'FastAPI + PostgreSQL with row-level security to isolate each organization',
+      'Argon2id passwords, JWT sessions, three roles and an audit log',
+      'CSV / Excel ingestion, analytics and report export APIs; dashboard UI next',
+      'Planned: demand forecasting, reorder advice, RAG and LangGraph agents',
+    ],
+    tags: ['FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Docker'],
+    links: [],
+  },
+  {
+    no: '02', title: 'JobMatcher', em: '.io', badge: 'Live on Render', red: false, vis: vis.match,
     desc: 'AI resume & job-matching platform. Upload a PDF resume and it ranks 90+ real job postings by fit.',
     pts: [
       'Fit score = 65% skill overlap + 35% TF-IDF cosine similarity',
@@ -44,7 +74,7 @@ export const projects = [
     links: [['Live', 'https://ai-resume-matcher-web.onrender.com'], ['Code', `${GH}/ai-resume-job-matcher`]],
   },
   {
-    no: '02', title: 'Department', em: 'Project Tracker', badge: 'In real use', red: true, vis: vis.tracker,
+    no: '03', title: 'Department', em: 'Project Tracker', badge: 'In real use', red: true, vis: vis.tracker,
     desc: 'Role-based platform used by the AIML department to track academic projects from team formation to marks entry.',
     pts: [
       'I own the evaluation workflow and coordinator-management tab',
@@ -56,7 +86,7 @@ export const projects = [
     links: [['Live', 'https://mini-project-tracker-henna.vercel.app'], ['Code', `${GH}/MiniProjectTracker`]],
   },
   {
-    no: '03', title: 'BEV 2D', em: 'Occupancy Mapping', badge: 'Computer vision', red: false, vis: vis.bev,
+    no: '04', title: 'BEV 2D', em: 'Occupancy Mapping', badge: 'Computer vision', red: false, vis: vis.bev,
     desc: 'Camera-to-bird\'s-eye-view perception pipeline built end to end, trained from scratch on nuScenes.',
     pts: [
       'Low-light enhancement → U-Net segmentation → homographic BEV warp',
@@ -66,6 +96,18 @@ export const projects = [
     ],
     tags: ['PyTorch', 'OpenCV', 'nuScenes', 'Streamlit'],
     links: [],
+  },
+  {
+    no: '05', title: 'Deal', em: 'Hunter', badge: 'Agentic AI', red: true, vis: vis.deal,
+    desc: 'Multi-agent shopping assistant that researches products, compares them and explains its recommendation.',
+    pts: [
+      'LangGraph pipeline: plan, research, compare, verify, personalise',
+      'Deterministic 0–100 deal score with "why A over B" explanations',
+      'Watchlist, price history and target or percentage-drop alerts',
+      'Runs offline in a demo mode with clearly labelled sample data',
+    ],
+    tags: ['LangGraph', 'FastAPI', 'React', 'Ollama'],
+    links: [['Code', `${GH}/DealHunter`]],
   },
 ];
 
@@ -79,6 +121,15 @@ export const more = [
   ['JM Motors', 'Car showroom management system — React + Flask/MySQL, JWT auth, role dashboards.', `${GH}/jm-motors`],
   ['JeevOS', 'A simulated desktop OS in vanilla JS — window manager, taskbar and a working terminal. Built for fun.', `${GH}/JeevOS`],
   ['LAN Chat', 'Real-time Flask-SocketIO chat for everyone on the same Wi-Fi — no internet or database.', `${GH}/Lan-Chat`],
+  ['GestureMouse', 'Control the Windows mouse with hand gestures through a webcam — MediaPipe, OpenCV & PyAutoGUI.', `${GH}/GestureMouse`],
+  ['SakhiMart', 'Multi-seller marketplace for women-led small businesses — MERN + Socket.IO. In progress.', `${GH}/sakhimart`],
+  ['Socratic Math Tutor', 'Team build for an NLP hackathon: an AI tutor that guides with hints and never gives away the answer.', 'https://socrate-tutor.vercel.app'],
+  ['Credit Card Fraud', 'XGBoost vs LightGBM vs CatBoost on a Kaggle Playground set, tuned with Optuna.', `${GH}/Predicting_Credit_Card_Fraud`],
+  ['Titanic Survival', 'Kaggle workflow with cross-validation, Optuna tuning, blending and a holdout check.', `${GH}/Titanic-Survival-Prediction`],
+  ['House Price Prediction', 'Feature engineering and regression models in Python.', `${GH}/house-price-prediction-ml`],
+  ['WanderPlan', 'Android travel planner in Java — itineraries, Google Maps routes and SQLite storage.', `${GH}/wanderplan-app`],
+  ['Air Quality Dashboard', 'Power BI analysis of air quality across Indian cities, 2015–2020.', `${GH}/Air-Quality-PowerBI`],
+  ['Library Automation', 'Library management automation built in UiPath Studio.', `${GH}/Library-Management-Automation-UiPath`],
 ];
 
 /* ---------- skills ---------- */
@@ -86,13 +137,16 @@ export const skills = [
   ['Languages', 'Code', ['Python', 'C / C++', 'Java', 'JavaScript', 'SQL', 'MATLAB']],
   ['AI / ML', 'Intelligence', ['PyTorch', 'scikit-learn', 'OpenCV', 'LangGraph', 'RAG', 'U-Net', 'Agentic AI']],
   ['Web & Backend', 'Full-stack', ['React', 'Tailwind', 'FastAPI', 'Flask', 'SQLAlchemy', 'PostgreSQL', 'Supabase', 'JWT']],
-  ['Tools & Infra', 'Ship it', ['Docker', 'Git', 'Render', 'Vercel', 'Streamlit', 'Power BI', 'UiPath']],
+  ['Tools & Infra', 'Ship it', ['Docker', 'Ollama', 'MediaPipe', 'Git', 'Render', 'Vercel', 'Streamlit', 'Power BI', 'UiPath']],
   ['Design', 'Feel', ['UI / UX Design', 'Interaction & motion', 'Design systems']],
   ['Problem solving', 'Practice', ['DSA', 'LeetCode', 'Hackathons']],
 ];
 
 /* ---------- timeline ---------- */
 export const timeline = [
+  ['Now', 'Building NEXUS AI', 'An AI business intelligence and operations platform for small and medium businesses. Backend foundation, authentication and data ingestion come first; forecasting and agents follow.', 'In development'],
+  ['2026', 'Smart India Hackathon 2026 · PS-37', 'Six-member autonomous vehicle stack. I owned vehicle dynamics & control: bicycle model and NMPC trajectory tracking in MATLAB/Simulink.', 'Hackathon'],
+  ['DSCE', 'Anokhya 3.0 · Organising team', 'Helped plan, organise and run the event hosted by the AIML department.', 'Volunteering'],
   ['2026', 'Department Project Tracker goes live', 'Built the evaluation workflow & coordinator management for a platform now used by the AIML department.', 'Project'],
   ['2026', 'HackMalenadu', 'Hackathon organised by PES, Shivamogga, where our team built Orbital Foundry, a predictive-maintenance platform.', 'Hackathon'],
   ['Jan 2026', 'Innov-AI-tion · Elan & nVision 2026', 'Participated in the AI challenge at IIT Hyderabad\'s annual fest and received a Certificate of Appreciation. Our team built a constraint-first wellness agent.', 'IIT Hyderabad'],
@@ -122,6 +176,7 @@ export const flow = {
     { id: 'ux', t: 'UI / UX', s: 'design', x: 64, y: 93 },
     { id: 'p1', t: 'JobMatcher.io', s: 'project · live', x: 50, y: 17, k: 'proj' },
     { id: 'p2', t: 'Project Tracker', s: 'project · in use', x: 88, y: 60, k: 'proj' },
+    { id: 'p3', t: 'NEXUS AI', s: 'project · building', x: 50, y: 80, k: 'proj' },
     { id: 'p4', t: 'BEV Occupancy', s: 'project · vision', x: 11, y: 62, k: 'proj' },
   ],
   edges: [
@@ -129,6 +184,6 @@ export const flow = {
     ['torch', 'ai'], ['lg', 'ai'], ['sk', 'ai'],
     ['react', 'fs'], ['fa', 'fs'], ['pg', 'fs'],
     ['cv', 'au'], ['dock', 'ds'], ['ux', 'ds'],
-    ['ai', 'p1'], ['fs', 'p1'], ['fs', 'p2'], ['au', 'p4'], ['ai', 'p4'], ['ds', 'p2'],
+    ['ai', 'p1'], ['fs', 'p1'], ['fs', 'p2'], ['au', 'p4'], ['ai', 'p4'], ['ds', 'p2'], ['ai', 'p3'], ['fs', 'p3'],
   ],
 };
