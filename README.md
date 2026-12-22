@@ -1,68 +1,138 @@
-# Jeevan A E — Portfolio
+<div align="center">
 
-> **I build things *that think* & ship.**
+# Jeevan A E — Developer Portfolio
 
-My personal portfolio: AI/ML engineering student, full-stack developer and UI/UX designer based in Bengaluru.
+**I build things *that think* & ship.**
 
-A red-and-cream, motion-driven single-page site, built with plain JavaScript and no UI framework.
+AI/ML engineering student · Full-stack developer · UI/UX designer — Bengaluru, India
 
-## ✨ Highlights
+[![Live Site](https://img.shields.io/badge/Live-jeevan--portfolio--inky.vercel.app-e5483f?style=for-the-badge&logo=vercel&logoColor=white)](https://jeevan-portfolio-inky.vercel.app)
 
-- **Scroll-driven landing** — the portrait grows to full screen, breaks into tiles and rebuilds inside the home frame
-- **Interactive node graph** — drag the nodes and hover to trace how skills connect to projects
+![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-3-88CE02?logo=greensock&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?logo=javascript&logoColor=black)
+![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)
+
+</div>
+
+---
+
+## 🔗 Live demo
+
+**👉 [https://jeevan-portfolio-inky.vercel.app](https://jeevan-portfolio-inky.vercel.app)**
+
+## 📖 About
+
+A single-page, motion-driven portfolio that presents my projects, skills, education and hackathon journey. It is built with **vanilla JavaScript and no UI framework**, so the focus stays on performance, animation craft and clean, data-driven content.
+
+All site content (projects, skills, timeline, skill graph) lives in one file, [`src/data.js`](src/data.js), so updating the portfolio never means touching the layout code.
+
+## ✨ Features
+
+- **Scroll-driven landing** — the portrait grows to full screen, breaks into tiles and rebuilds inside the home frame (Canvas + GSAP ScrollTrigger)
+- **Interactive node graph** — drag nodes and hover to trace how skills connect to projects
 - **Horizontal project showcase** — featured work slides past as you scroll
-- **Motion details** — custom cursor, magnetic buttons, tilt cards, preloader and animated counters
+- **Polished micro-interactions** — custom cursor, magnetic buttons, tilt cards, preloader and animated counters
+- **Smooth scrolling** — inertia-based scrolling powered by Lenis
+- **Data-driven content** — projects, skills and timeline rendered from a single data module
+- **Responsive** layout with a red-and-cream visual identity
 
 ## 🚀 Featured projects
 
-| Project | What it does | Links |
-|---|---|---|
-| **JobMatcher.io** | Ranks job postings against your PDF resume | [Live](https://ai-resume-matcher-web.onrender.com) · [Code](https://github.com/Jeevan-33/ai-resume-job-matcher) |
-| **Department Project Tracker** | Tracks academic projects from team formation to marks entry | [Live](https://mini-project-tracker-henna.vercel.app) · [Code](https://github.com/Jeevan-33/MiniProjectTracker) |
-| **BEV 2D Occupancy Mapping** | Camera to bird's-eye-view perception pipeline trained on nuScenes | — |
+| Project | Description | Stack | Links |
+|---|---|---|---|
+| **NEXUS AI** | AI business-intelligence and operations platform for SMBs with multi-tenant row-level security (in development) | FastAPI, PostgreSQL, React, TypeScript, Docker | — |
+| **JobMatcher.io** | Ranks 90+ real job postings against a PDF resume using skill overlap + TF-IDF similarity | FastAPI, PostgreSQL, React 19, Docker, scikit-learn | [Live](https://ai-resume-matcher-web.onrender.com) · [Code](https://github.com/Jeevan-33/ai-resume-job-matcher) |
+| **Department Project Tracker** | Role-based platform used by the AIML department to track academic projects from team formation to marks entry | React, FastAPI, Supabase, PostgreSQL | [Live](https://mini-project-tracker-henna.vercel.app) · [Code](https://github.com/Jeevan-33/MiniProjectTracker) |
+| **BEV 2D Occupancy Mapping** | Camera → bird's-eye-view perception pipeline trained from scratch on nuScenes (0.578 seg IoU / 0.588 BEV IoU) | PyTorch, OpenCV, Streamlit | — |
+| **Deal Hunter** | Multi-agent shopping assistant with a deterministic deal score and explainable recommendations | LangGraph, FastAPI, React, Ollama | [Code](https://github.com/Jeevan-33/DealHunter) |
 
-## 🛠️ Built with
+More builds — Local RAG Assistant, LogLM-Lite, Orbital Foundry, GrowGuide, GestureMouse and others — are on the site and on [GitHub](https://github.com/Jeevan-33?tab=repositories).
 
-- [Vite](https://vitejs.dev/) — dev server and build
-- [GSAP](https://gsap.com/) + ScrollTrigger — animation and scroll effects
-- [Lenis](https://github.com/darkroomengineering/lenis) — smooth scrolling
-- HTML, CSS, vanilla JavaScript and Canvas
+## 🛠️ Tech stack
 
-## 💻 Run locally
+| Area | Tools |
+|---|---|
+| Build tool | [Vite](https://vitejs.dev/) |
+| Animation | [GSAP](https://gsap.com/) + ScrollTrigger |
+| Smooth scroll | [Lenis](https://github.com/darkroomengineering/lenis) |
+| Core | HTML5, CSS3, vanilla JavaScript (ES modules), Canvas API |
+| Hosting | [Vercel](https://vercel.com/) |
 
-Requires [Node.js](https://nodejs.org/) 18 or newer.
+## 📁 Project structure
+
+```
+jeevan-portfolio/
+├── index.html        # Page layout and static copy
+├── public/
+│   └── jeevan.jpg    # Portrait used by the canvas animation
+├── src/
+│   ├── data.js       # Projects, skills, timeline and skill-graph data
+│   ├── main.js       # Animations, scroll logic and interactions
+│   └── style.css     # Styling
+└── package.json
+```
+
+## 💻 Getting started
+
+**Prerequisites:** [Node.js](https://nodejs.org/) 18 or newer and npm.
 
 ```bash
+# 1. Clone the repository
 git clone https://github.com/Jeevan-33/jeevan-portfolio.git
 cd jeevan-portfolio
+
+# 2. Install dependencies
 npm install
+
+# 3. Start the dev server (http://localhost:5173)
 npm run dev
 ```
 
+### Available scripts
+
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build in `dist/` |
-| `npm run preview` | Preview the production build |
+| `npm run dev` | Start the Vite development server with hot reload |
+| `npm run build` | Create an optimized production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
 
-## 📁 Structure
+## ✏️ Customizing
 
-```
-├── index.html        # page layout and text
-├── public/
-│   └── jeevan.jpg    # portrait
-└── src/
-    ├── data.js       # projects, skills, timeline, graph
-    ├── main.js       # animations and interactions
-    └── style.css     # styling
-```
+Edit [`src/data.js`](src/data.js) to change:
 
-To update projects, skills or the timeline, edit `src/data.js`.
+- `projects` — featured project cards (title, description, bullet points, tags, links)
+- `more` — additional builds list
+- `skills` — grouped skill sets
+- `timeline` — education, hackathons and milestones
+- `flow` — nodes and edges of the interactive skill graph
+
+## ☁️ Deployment
+
+The site is a static Vite build deployed on **Vercel**.
+
+1. Push the repository to GitHub.
+2. Import it in Vercel (framework preset: **Vite**).
+3. Build command: `npm run build` — output directory: `dist`.
+
+Every push to `main` triggers a new deployment.
+
+## 🎓 About me
+
+B.E. in Artificial Intelligence & Machine Learning (2024–2028) at Dayananda Sagar College of Engineering, Bengaluru. I enjoy building agentic AI systems, computer-vision pipelines and full-stack products, and I compete in hackathons and practise DSA on LeetCode.
 
 ## 📬 Connect
 
-[GitHub](https://github.com/Jeevan-33) ·
-[LinkedIn](https://www.linkedin.com/in/jeevan-ae-360176334/) ·
-[LeetCode](https://leetcode.com/u/jeevanAE/) ·
-[Instagram](https://www.instagram.com/jeevan_shetty_33) ·
-[Email](mailto:jeevanshetty444@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-jeevan--portfolio--inky.vercel.app-e5483f?logo=vercel&logoColor=white)](https://jeevan-portfolio-inky.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-Jeevan--33-181717?logo=github)](https://github.com/Jeevan-33)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Jeevan%20A%20E-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jeevan-ae-360176334/)
+[![LeetCode](https://img.shields.io/badge/LeetCode-jeevanAE-FFA116?logo=leetcode&logoColor=black)](https://leetcode.com/u/jeevanAE/)
+[![Email](https://img.shields.io/badge/Email-jeevanshetty444%40gmail.com-D14836?logo=gmail&logoColor=white)](mailto:jeevanshetty444@gmail.com)
+
+---
+
+<div align="center">
+
+Designed and built by **Jeevan A E** · If you like this project, consider giving it a ⭐
+
+</div>
